@@ -1,0 +1,1261 @@
+{
+ "version": 1,
+ "decks": [
+  {
+   "id": "dmi64",
+   "name": "제자훈련 64구절",
+   "description": "국제제자훈련원(옥한흠 제자훈련 교재) 1~3권, 32과 × 2구절. 사랑의교회 제자훈련 과정",
+   "sortOrder": 0,
+   "cards": [
+    {
+     "label": "1권 1과 A",
+     "topic": "나의 신앙 고백과 간증",
+     "bookId": 45,
+     "chapter": 10,
+     "verseSpec": "9-10",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 1과 B",
+     "topic": "나의 신앙 고백과 간증",
+     "bookId": 40,
+     "chapter": 16,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 2과 A",
+     "topic": "하나님과 매일 만나는 생활",
+     "bookId": 58,
+     "chapter": 4,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 2과 B",
+     "topic": "하나님과 매일 만나는 생활",
+     "bookId": 25,
+     "chapter": 3,
+     "verseSpec": "22-23",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 3과 A",
+     "topic": "경건의 시간",
+     "bookId": 19,
+     "chapter": 1,
+     "verseSpec": "1-2",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 3과 B",
+     "topic": "경건의 시간",
+     "bookId": 19,
+     "chapter": 119,
+     "verseSpec": "105",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 4과 A",
+     "topic": "살았고 운동력 있는 말씀",
+     "bookId": 45,
+     "chapter": 1,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 4과 B",
+     "topic": "살았고 운동력 있는 말씀",
+     "bookId": 55,
+     "chapter": 3,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 5과 A",
+     "topic": "무엇이 바른 기도인가?",
+     "bookId": 50,
+     "chapter": 4,
+     "verseSpec": "6-7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 5과 B",
+     "topic": "무엇이 바른 기도인가?",
+     "bookId": 40,
+     "chapter": 6,
+     "verseSpec": "6",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 6과 A",
+     "topic": "기도의 응답",
+     "bookId": 43,
+     "chapter": 15,
+     "verseSpec": "7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "1권 6과 B",
+     "topic": "기도의 응답",
+     "bookId": 40,
+     "chapter": 7,
+     "verseSpec": "11",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 1과 A",
+     "topic": "성경의 권위",
+     "bookId": 61,
+     "chapter": 1,
+     "verseSpec": "21",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 1과 B",
+     "topic": "성경의 권위",
+     "bookId": 6,
+     "chapter": 1,
+     "verseSpec": "8",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 2과 A",
+     "topic": "하나님은 누구신가?",
+     "bookId": 45,
+     "chapter": 11,
+     "verseSpec": "36",
+     "part": "상",
+     "krvText": "이는 만물이 주에게서 나오고 주로 말미암고 주에게로 돌아감이라",
+     "nivText": "For from him and through him and to him are all things."
+    },
+    {
+     "label": "2권 2과 B",
+     "topic": "하나님은 누구신가?",
+     "bookId": 24,
+     "chapter": 31,
+     "verseSpec": "3",
+     "part": "하",
+     "krvText": "내가 영원한 사랑으로 너를 사랑하기에 인자함으로 너를 이끌었다 하였노라",
+     "nivText": "I have loved you with an everlasting love; I have drawn you with loving-kindness."
+    },
+    {
+     "label": "2권 3과 A",
+     "topic": "예수 그리스도는 누구신가?",
+     "bookId": 58,
+     "chapter": 4,
+     "verseSpec": "15",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 3과 B",
+     "topic": "예수 그리스도는 누구신가?",
+     "bookId": 43,
+     "chapter": 14,
+     "verseSpec": "6",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 4과 A",
+     "topic": "삼위일체 하나님",
+     "bookId": 43,
+     "chapter": 1,
+     "verseSpec": "1",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 4과 B",
+     "topic": "삼위일체 하나님",
+     "bookId": 47,
+     "chapter": 13,
+     "verseSpec": "13",
+     "part": null,
+     "krvText": null,
+     "nivText": "May the grace of the Lord Jesus Christ, and the love of God, and the fellowship of the Holy Spirit be with you all."
+    },
+    {
+     "label": "2권 5과 A",
+     "topic": "인간의 타락과 그 결과",
+     "bookId": 45,
+     "chapter": 5,
+     "verseSpec": "12",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 5과 B",
+     "topic": "인간의 타락과 그 결과",
+     "bookId": 58,
+     "chapter": 9,
+     "verseSpec": "27",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 6과 A",
+     "topic": "예수 그리스도의 죽음",
+     "bookId": 45,
+     "chapter": 5,
+     "verseSpec": "8",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 6과 B",
+     "topic": "예수 그리스도의 죽음",
+     "bookId": 48,
+     "chapter": 3,
+     "verseSpec": "13",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 7과 A",
+     "topic": "예수 그리스도의 부활",
+     "bookId": 45,
+     "chapter": 4,
+     "verseSpec": "25",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 7과 B",
+     "topic": "예수 그리스도의 부활",
+     "bookId": 48,
+     "chapter": 2,
+     "verseSpec": "20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 8과 A",
+     "topic": "약속대로 오신 성령",
+     "bookId": 44,
+     "chapter": 2,
+     "verseSpec": "38",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 8과 B",
+     "topic": "약속대로 오신 성령",
+     "bookId": 46,
+     "chapter": 12,
+     "verseSpec": "13",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 9과 A",
+     "topic": "거듭난 사람",
+     "bookId": 56,
+     "chapter": 3,
+     "verseSpec": "5",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 9과 B",
+     "topic": "거듭난 사람",
+     "bookId": 52,
+     "chapter": 1,
+     "verseSpec": "3-4",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 10과 A",
+     "topic": "믿음이란 무엇인가?",
+     "bookId": 49,
+     "chapter": 2,
+     "verseSpec": "8-9",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 10과 B",
+     "topic": "믿음이란 무엇인가?",
+     "bookId": 45,
+     "chapter": 4,
+     "verseSpec": "18",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 11과 A",
+     "topic": "의롭다 함을 받은 은혜",
+     "bookId": 45,
+     "chapter": 3,
+     "verseSpec": "21-22",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 11과 B",
+     "topic": "의롭다 함을 받은 은혜",
+     "bookId": 45,
+     "chapter": 8,
+     "verseSpec": "32",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 12과 A",
+     "topic": "우리 안에 계시는 성령",
+     "bookId": 45,
+     "chapter": 8,
+     "verseSpec": "26",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 12과 B",
+     "topic": "우리 안에 계시는 성령",
+     "bookId": 48,
+     "chapter": 5,
+     "verseSpec": "22-23",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 13과 A",
+     "topic": "그리스도인의 성화",
+     "bookId": 47,
+     "chapter": 7,
+     "verseSpec": "1",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 13과 B",
+     "topic": "그리스도인의 성화",
+     "bookId": 62,
+     "chapter": 3,
+     "verseSpec": "3",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 14과 A",
+     "topic": "예수 그리스도의 재림",
+     "bookId": 66,
+     "chapter": 22,
+     "verseSpec": "7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "2권 14과 B",
+     "topic": "예수 그리스도의 재림",
+     "bookId": 52,
+     "chapter": 4,
+     "verseSpec": "16-17",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 1과 A",
+     "topic": "순종의 생활",
+     "bookId": 40,
+     "chapter": 7,
+     "verseSpec": "24",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 1과 B",
+     "topic": "순종의 생활",
+     "bookId": 43,
+     "chapter": 14,
+     "verseSpec": "21",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 2과 A",
+     "topic": "봉사의 의무",
+     "bookId": 50,
+     "chapter": 2,
+     "verseSpec": "3-4",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 2과 B",
+     "topic": "봉사의 의무",
+     "bookId": 60,
+     "chapter": 4,
+     "verseSpec": "11",
+     "part": "상",
+     "krvText": "만일 누가 말하려면 하나님의 말씀을 하는 것 같이 하고 누가 봉사하려면 하나님이 공급하시는 힘으로 하는 것 같이 하라",
+     "nivText": "If anyone speaks, he should do it as one speaking the very words of God. If anyone serves, he should do it with the strength God provides,"
+    },
+    {
+     "label": "3권 3과 A",
+     "topic": "그리스도를 증거하는 생활",
+     "bookId": 40,
+     "chapter": 28,
+     "verseSpec": "19-20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 3과 B",
+     "topic": "그리스도를 증거하는 생활",
+     "bookId": 40,
+     "chapter": 5,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 4과 A",
+     "topic": "말의 덕을 세우는 생활",
+     "bookId": 42,
+     "chapter": 6,
+     "verseSpec": "45",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 4과 B",
+     "topic": "말의 덕을 세우는 생활",
+     "bookId": 20,
+     "chapter": 15,
+     "verseSpec": "23",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 5과 A",
+     "topic": "영적 성장과 성숙",
+     "bookId": 49,
+     "chapter": 4,
+     "verseSpec": "13",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 5과 B",
+     "topic": "영적 성장과 성숙",
+     "bookId": 50,
+     "chapter": 3,
+     "verseSpec": "12",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 6과 A",
+     "topic": "순결한 생활",
+     "bookId": 46,
+     "chapter": 6,
+     "verseSpec": "19-20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 6과 B",
+     "topic": "순결한 생활",
+     "bookId": 55,
+     "chapter": 2,
+     "verseSpec": "22",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 7과 A",
+     "topic": "그리스도인의 가정생활",
+     "bookId": 49,
+     "chapter": 6,
+     "verseSpec": "1-3",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 7과 B",
+     "topic": "그리스도인의 가정생활",
+     "bookId": 5,
+     "chapter": 6,
+     "verseSpec": "6-7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 8과 A",
+     "topic": "신앙 인격의 연단",
+     "bookId": 19,
+     "chapter": 119,
+     "verseSpec": "71",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 8과 B",
+     "topic": "신앙 인격의 연단",
+     "bookId": 45,
+     "chapter": 8,
+     "verseSpec": "28",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 9과 A",
+     "topic": "그리스도의 주재권",
+     "bookId": 45,
+     "chapter": 14,
+     "verseSpec": "7-8",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 9과 B",
+     "topic": "그리스도의 주재권",
+     "bookId": 66,
+     "chapter": 3,
+     "verseSpec": "20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 10과 A",
+     "topic": "청지기의 직",
+     "bookId": 49,
+     "chapter": 5,
+     "verseSpec": "15-16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 10과 B",
+     "topic": "청지기의 직",
+     "bookId": 54,
+     "chapter": 6,
+     "verseSpec": "17",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 11과 A",
+     "topic": "영적 전투",
+     "bookId": 60,
+     "chapter": 5,
+     "verseSpec": "8",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 11과 B",
+     "topic": "영적 전투",
+     "bookId": 49,
+     "chapter": 6,
+     "verseSpec": "10-11",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 12과 A",
+     "topic": "새 계명: 사랑하라",
+     "bookId": 43,
+     "chapter": 13,
+     "verseSpec": "34-35",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "3권 12과 B",
+     "topic": "새 계명: 사랑하라",
+     "bookId": 62,
+     "chapter": 3,
+     "verseSpec": "18",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    }
+   ]
+  },
+  {
+   "id": "nav60",
+   "name": "네비게이토 주제별 60구절",
+   "description": "네비게이토 주제별 성경암송 60구절 (A~E 5개 시리즈, 30주제 × 2구절)",
+   "sortOrder": 1,
+   "cards": [
+    {
+     "label": "A-1",
+     "topic": "중심되신 그리스도",
+     "bookId": 47,
+     "chapter": 5,
+     "verseSpec": "17",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-2",
+     "topic": "중심되신 그리스도",
+     "bookId": 48,
+     "chapter": 2,
+     "verseSpec": "20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-3",
+     "topic": "그리스도께 순종",
+     "bookId": 45,
+     "chapter": 12,
+     "verseSpec": "1",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-4",
+     "topic": "그리스도께 순종",
+     "bookId": 43,
+     "chapter": 14,
+     "verseSpec": "21",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-5",
+     "topic": "말씀",
+     "bookId": 55,
+     "chapter": 3,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-6",
+     "topic": "말씀",
+     "bookId": 6,
+     "chapter": 1,
+     "verseSpec": "8",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-7",
+     "topic": "기도",
+     "bookId": 43,
+     "chapter": 15,
+     "verseSpec": "7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-8",
+     "topic": "기도",
+     "bookId": 50,
+     "chapter": 4,
+     "verseSpec": "6-7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-9",
+     "topic": "교제",
+     "bookId": 40,
+     "chapter": 18,
+     "verseSpec": "20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-10",
+     "topic": "교제",
+     "bookId": 58,
+     "chapter": 10,
+     "verseSpec": "24-25",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-11",
+     "topic": "증거",
+     "bookId": 40,
+     "chapter": 4,
+     "verseSpec": "19",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "A-12",
+     "topic": "증거",
+     "bookId": 45,
+     "chapter": 1,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-1",
+     "topic": "모든 사람이 죄를 범함",
+     "bookId": 45,
+     "chapter": 3,
+     "verseSpec": "23",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-2",
+     "topic": "모든 사람이 죄를 범함",
+     "bookId": 23,
+     "chapter": 53,
+     "verseSpec": "6",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-3",
+     "topic": "죄의 형벌",
+     "bookId": 45,
+     "chapter": 6,
+     "verseSpec": "23",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-4",
+     "topic": "죄의 형벌",
+     "bookId": 58,
+     "chapter": 9,
+     "verseSpec": "27",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-5",
+     "topic": "그리스도가 형벌을 받음",
+     "bookId": 45,
+     "chapter": 5,
+     "verseSpec": "8",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-6",
+     "topic": "그리스도가 형벌을 받음",
+     "bookId": 60,
+     "chapter": 3,
+     "verseSpec": "18",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-7",
+     "topic": "선행으로 구원받지 못함",
+     "bookId": 49,
+     "chapter": 2,
+     "verseSpec": "8-9",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-8",
+     "topic": "선행으로 구원받지 못함",
+     "bookId": 56,
+     "chapter": 3,
+     "verseSpec": "5",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-9",
+     "topic": "그리스도를 모셔야 함",
+     "bookId": 43,
+     "chapter": 1,
+     "verseSpec": "12",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-10",
+     "topic": "그리스도를 모셔야 함",
+     "bookId": 66,
+     "chapter": 3,
+     "verseSpec": "20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-11",
+     "topic": "구원의 확신",
+     "bookId": 62,
+     "chapter": 5,
+     "verseSpec": "13",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "B-12",
+     "topic": "구원의 확신",
+     "bookId": 43,
+     "chapter": 5,
+     "verseSpec": "24",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-1",
+     "topic": "성령",
+     "bookId": 46,
+     "chapter": 3,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-2",
+     "topic": "성령",
+     "bookId": 46,
+     "chapter": 2,
+     "verseSpec": "12",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-3",
+     "topic": "능력",
+     "bookId": 23,
+     "chapter": 41,
+     "verseSpec": "10",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-4",
+     "topic": "능력",
+     "bookId": 50,
+     "chapter": 4,
+     "verseSpec": "13",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-5",
+     "topic": "성실",
+     "bookId": 25,
+     "chapter": 3,
+     "verseSpec": "22-23",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-6",
+     "topic": "성실",
+     "bookId": 4,
+     "chapter": 23,
+     "verseSpec": "19",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-7",
+     "topic": "평안",
+     "bookId": 23,
+     "chapter": 26,
+     "verseSpec": "3",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-8",
+     "topic": "평안",
+     "bookId": 60,
+     "chapter": 5,
+     "verseSpec": "7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-9",
+     "topic": "공급",
+     "bookId": 45,
+     "chapter": 8,
+     "verseSpec": "32",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-10",
+     "topic": "공급",
+     "bookId": 50,
+     "chapter": 4,
+     "verseSpec": "19",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-11",
+     "topic": "유혹에서 도우심",
+     "bookId": 58,
+     "chapter": 2,
+     "verseSpec": "18",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "C-12",
+     "topic": "유혹에서 도우심",
+     "bookId": 19,
+     "chapter": 119,
+     "verseSpec": "9,11",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-1",
+     "topic": "그리스도를 첫자리에 모심",
+     "bookId": 40,
+     "chapter": 6,
+     "verseSpec": "33",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-2",
+     "topic": "그리스도를 첫자리에 모심",
+     "bookId": 42,
+     "chapter": 9,
+     "verseSpec": "23",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-3",
+     "topic": "죄에서 떠남",
+     "bookId": 62,
+     "chapter": 2,
+     "verseSpec": "15-16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-4",
+     "topic": "죄에서 떠남",
+     "bookId": 45,
+     "chapter": 12,
+     "verseSpec": "2",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-5",
+     "topic": "견고함",
+     "bookId": 46,
+     "chapter": 15,
+     "verseSpec": "58",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-6",
+     "topic": "견고함",
+     "bookId": 58,
+     "chapter": 12,
+     "verseSpec": "3",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-7",
+     "topic": "다른 사람을 섬김",
+     "bookId": 41,
+     "chapter": 10,
+     "verseSpec": "45",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-8",
+     "topic": "다른 사람을 섬김",
+     "bookId": 47,
+     "chapter": 4,
+     "verseSpec": "5",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-9",
+     "topic": "후히 드릴 것",
+     "bookId": 20,
+     "chapter": 3,
+     "verseSpec": "9-10",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-10",
+     "topic": "후히 드릴 것",
+     "bookId": 47,
+     "chapter": 9,
+     "verseSpec": "6-7",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-11",
+     "topic": "세계 비전",
+     "bookId": 44,
+     "chapter": 1,
+     "verseSpec": "8",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "D-12",
+     "topic": "세계 비전",
+     "bookId": 40,
+     "chapter": 28,
+     "verseSpec": "19-20",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-1",
+     "topic": "사랑",
+     "bookId": 43,
+     "chapter": 13,
+     "verseSpec": "34-35",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-2",
+     "topic": "사랑",
+     "bookId": 62,
+     "chapter": 3,
+     "verseSpec": "18",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-3",
+     "topic": "겸손",
+     "bookId": 50,
+     "chapter": 2,
+     "verseSpec": "3-4",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-4",
+     "topic": "겸손",
+     "bookId": 60,
+     "chapter": 5,
+     "verseSpec": "5-6",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-5",
+     "topic": "순결",
+     "bookId": 49,
+     "chapter": 5,
+     "verseSpec": "3",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-6",
+     "topic": "순결",
+     "bookId": 60,
+     "chapter": 2,
+     "verseSpec": "11",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-7",
+     "topic": "정직",
+     "bookId": 3,
+     "chapter": 19,
+     "verseSpec": "11",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-8",
+     "topic": "정직",
+     "bookId": 44,
+     "chapter": 24,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-9",
+     "topic": "믿음",
+     "bookId": 58,
+     "chapter": 11,
+     "verseSpec": "6",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-10",
+     "topic": "믿음",
+     "bookId": 45,
+     "chapter": 4,
+     "verseSpec": "20-21",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-11",
+     "topic": "선행",
+     "bookId": 48,
+     "chapter": 6,
+     "verseSpec": "9-10",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    },
+    {
+     "label": "E-12",
+     "topic": "선행",
+     "bookId": 40,
+     "chapter": 5,
+     "verseSpec": "16",
+     "part": null,
+     "krvText": null,
+     "nivText": null
+    }
+   ]
+  }
+ ]
+}
