@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,7 +21,7 @@ import com.curlyahn.dotverse.data.memory.DeckSummary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(app: DotVerseApp, openDeck: (String) -> Unit, addCard: () -> Unit) {
+fun HomeScreen(app: DotVerseApp, openDeck: (String) -> Unit, addCard: () -> Unit, openHelp: () -> Unit) {
     val dao = app.memoryDb.memoryDao()
     val decks by remember { dao.observeDecks() }.collectAsStateWithLifecycle(initialValue = emptyList())
     val now = remember { System.currentTimeMillis() }
@@ -28,12 +29,17 @@ fun HomeScreen(app: DotVerseApp, openDeck: (String) -> Unit, addCard: () -> Unit
 
     Scaffold(
         topBar = {
-            TopAppBar(title = {
-                Column {
-                    Text("닷버스", fontWeight = FontWeight.Bold)
-                    Text("말씀 암송", style = MaterialTheme.typography.labelMedium)
+            TopAppBar(
+                title = {
+                    Column {
+                        Text("닷버스", fontWeight = FontWeight.Bold)
+                        Text("말씀 암송", style = MaterialTheme.typography.labelMedium)
+                    }
+                },
+                actions = {
+                    IconButton(onClick = openHelp) { Icon(Icons.Default.Info, "도움말 · 앱 정보") }
                 }
-            })
+            )
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(

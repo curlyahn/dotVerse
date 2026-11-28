@@ -18,9 +18,11 @@ fun DotVerseNavHost(app: DotVerseApp) {
             HomeScreen(
                 app = app,
                 openDeck = { nav.navigate("deck/$it") },
-                addCard = { nav.navigate("add?deckId=") }
+                addCard = { nav.navigate("add?deckId=") },
+                openHelp = { nav.navigate("help") }
             )
         }
+        composable("help") { HelpScreen(back = { nav.popBackStack() }) }
         composable("deck/{deckId}", arguments = listOf(navArgument("deckId") { type = NavType.StringType })) {
             val deckId = it.arguments?.getString("deckId").orEmpty()
             DeckScreen(
