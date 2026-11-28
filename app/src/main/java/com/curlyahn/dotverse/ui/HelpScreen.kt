@@ -16,7 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private const val REPO_URL = "https://github.com/curlyahn/dotVerse"
+private const val CONTACT_EMAIL = "curlyahn@hanmail.net"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,7 +49,9 @@ fun HelpScreen(back: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 if (tab == 0) HelpContent() else AboutContent(version) {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(REPO_URL)))
+                    val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$CONTACT_EMAIL"))
+                        .putExtra(Intent.EXTRA_SUBJECT, "[닷버스] 문의")
+                    runCatching { context.startActivity(intent) }
                 }
             }
         }
@@ -86,7 +88,7 @@ private fun HelpContent() {
 }
 
 @Composable
-private fun AboutContent(version: String, openRepo: () -> Unit) {
+private fun AboutContent(version: String, sendEmail: () -> Unit) {
     Column {
         Text("닷버스 (dotVerse)", fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Text("하루 한 점씩, 말씀을 마음에", style = MaterialTheme.typography.bodyLarge,
@@ -108,8 +110,11 @@ private fun AboutContent(version: String, openRepo: () -> Unit) {
     Section("개인정보",
         "암송 기록과 직접 추가한 구절은 이 휴대폰에만 저장되며, 어디로도 전송하지 않습니다. " +
         "앱을 삭제하면 기록도 함께 지워집니다.")
-    OutlinedButton(onClick = openRepo, modifier = Modifier.fillMaxWidth()) {
-        Text("소스 코드 · 업데이트 (GitHub)")
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("문의", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+        TextButton(onClick = sendEmail, contentPadding = PaddingValues(0.dp)) {
+            Text(CONTACT_EMAIL, fontSize = 17.sp)
+        }
     }
 }
 
