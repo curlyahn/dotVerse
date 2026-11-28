@@ -2,8 +2,6 @@ package com.curlyahn.dotverse.ui
 
 import android.view.WindowManager
 import android.app.Activity
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -15,7 +13,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.curlyahn.dotverse.DotVerseApp
@@ -46,6 +51,7 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
     var speechRate by remember { mutableFloatStateOf(0.9f) }
     var playing by remember { mutableStateOf(false) }
     var peek by remember { mutableStateOf(false) }
+    var hideLevel by remember { mutableStateOf(HideLevel.AUTO) }
     var session by remember { mutableStateOf<PracticeSession?>(null) }
     var finished by remember { mutableStateOf(false) }
 
@@ -144,6 +150,15 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
                     TextButton(enabled = count == 0, onClick = { target = n }) { Text("$n") }
                 }
             }
+            if (mode == Mode.HIDE) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.Center) {
+                    Text("가리기", style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.align(Alignment.CenterVertically))
+                    HideLevel.entries.forEach { h ->
+                        FilterChip(selected = hideLevel == h, onClick = { hideLevel = h }, label = { Text(h.label) })
+                    }
+                }
+            }
             if (mode == Mode.LISTEN) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("읽기 속도", style = MaterialTheme.typography.labelLarge)
@@ -159,20 +174,25 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
                 modifier = Modifier.align(Alignment.CenterHorizontally))
 
             // ---- 본문 ----
-            val shown = if (mode == Mode.HIDE && !peek && !finished)
-                hideWords(text, count, target, seed = cardId) else text
+            val hiding = mode == Mode.HIDE && !peek && !finished
+            val shown = if (hiding)
+                hideWords(text, hideLevel.ratio(count, target), seed = cardId, hiddenColor = MaterialTheme.colorScheme.primary)
+            else AnnotatedString(text)
             Box(
                 Modifier.weight(1f).fillMaxWidth().padding(vertical = 12.dp)
                     .verticalScroll(rememberScrollState())
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() }, indication = null,
-                        enabled = mode == Mode.HIDE
-                    ) { peek = !peek }
+                    .pointerInput(mode) {
+                        if (mode == Mode.HIDE) detectTapGestures(onPress = {
+                            peek = true
+                            tryAwaitRelease()
+                            peek = false
+                        })
+                    }
             ) {
                 Text(shown, fontSize = fontSize.sp, lineHeight = (fontSize * 1.6f).sp)
             }
             if (mode == Mode.HIDE && !finished) {
-                Text(if (peek) "다시 누르면 가려져요" else "본문을 누르면 잠깐 전체를 볼 수 있어요",
+                Text(if (peek) "손을 떼면 다시 가려져요" else "본문을 누르고 있으면 전체가 보여요",
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.align(Alignment.CenterHorizontally))
             }
@@ -208,18 +228,35 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
     }
 }
 
+/** 가리기 정도: 자동은 반복할수록 늘어나고(첫 회부터 일부 가림), 나머지는 고정 */
+enum class HideLevel(val label: String) {
+    AUTO("자동"), THIRD("1/3"), TWO_THIRDS("2/3"), ALL("전부");
+
+    fun ratio(count: Int, target: Int): Float = when (this) {
+        AUTO -> if (target <= 1) 1f else (0.2f + 0.8f * count / (target - 1)).coerceIn(0.2f, 1f)
+        THIRD -> 1f / 3
+        TWO_THIRDS -> 2f / 3
+        ALL -> 1f
+    }
+}
+
 /**
- * 반복할수록 단어를 점점 가립니다. (처음엔 0%, 마지막엔 100%)
- * 가린 단어는 첫 글자만 남깁니다: "하나님이" → "하○○○"
+ * 단어를 가립니다. 가린 단어는 첫 글자만 남기고 나머지는 ○ 로 표시하고 색을 바꿉니다.
+ * "하나님이" → "하○○○"   (같은 카드는 항상 같은 순서로 가려짐)
  */
-fun hideWords(text: String, count: Int, target: Int, seed: Long): String {
+fun hideWords(text: String, ratio: Float, seed: Long, hiddenColor: Color): AnnotatedString {
     val words = text.split(' ')
-    if (words.isEmpty() || target <= 0) return text
-    val ratio = (count.toFloat() / target).coerceIn(0f, 1f)
-    val hideN = (words.size * ratio).roundToInt()
-    val order = words.indices.shuffled(Random(seed))
-    val hidden = order.take(hideN).toSet()
-    return words.mapIndexed { i, w ->
-        if (i in hidden && w.length > 1) "${w.first()}" + "○".repeat(w.length - 1) else w
-    }.joinToString(" ")
+    val hideN = (words.size * ratio.coerceIn(0f, 1f)).roundToInt().coerceAtMost(words.size)
+    val hidden = words.indices.shuffled(Random(seed)).take(hideN).toSet()
+    return buildAnnotatedString {
+        words.forEachIndexed { i, w ->
+            if (i > 0) append(' ')
+            if (i in hidden && w.isNotEmpty()) {
+                append(w.first())
+                withStyle(SpanStyle(color = hiddenColor, fontWeight = FontWeight.Bold)) {
+                    append("○".repeat((w.length - 1).coerceAtLeast(1)))
+                }
+            } else append(w)
+        }
+    }
 }
