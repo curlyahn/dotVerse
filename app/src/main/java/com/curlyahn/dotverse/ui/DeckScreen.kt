@@ -83,7 +83,9 @@ fun DeckScreen(
             title = { Text("구절 삭제") },
             text = { Text("이 카드를 삭제할까요? 암송 기록도 함께 지워집니다.") },
             confirmButton = {
-                TextButton(onClick = { scope.launch { dao.deleteCard(card) }; toDelete = null }) { Text("삭제") }
+                TextButton(onClick = {
+                    scope.launch { dao.deleteCard(card); Recordings.deleteAll(app, card.id) }; toDelete = null
+                }) { Text("삭제") }
             },
             dismissButton = { TextButton(onClick = { toDelete = null }) { Text("취소") } }
         )

@@ -26,11 +26,13 @@ import androidx.compose.ui.unit.sp
 import com.curlyahn.dotverse.DotVerseApp
 import com.curlyahn.dotverse.data.memory.Card as VerseCard
 import com.curlyahn.dotverse.data.memory.PracticeSession
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
 enum class Mode(val label: String) { READ("읽기"), LISTEN("듣기"), HIDE("가리기") }
+enum class Source { TTS, MINE }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -48,15 +50,23 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
     var target by remember { mutableIntStateOf(10) }
     var count by remember { mutableIntStateOf(0) }
     var fontSize by remember { mutableFloatStateOf(26f) }
-    var speechRate by remember { mutableFloatStateOf(0.9f) }
+    var voice by remember { mutableStateOf(VoiceSettings.load(context)) }
+    fun updateVoice(v: VoiceSettings) { voice = v; VoiceSettings.save(context, v) }
+    var source by remember { mutableStateOf(Source.TTS) }
+    var recVersion by remember { mutableIntStateOf(0) }          // 녹음이 바뀌면 다시 확인
+    var showVoiceSettings by remember { mutableStateOf(false) }
+    var showRecorder by remember { mutableStateOf(false) }
     var playing by remember { mutableStateOf(false) }
     var peek by remember { mutableStateOf(false) }
     var hideLevel by remember { mutableStateOf(HideLevel.AUTO) }
     var session by remember { mutableStateOf<PracticeSession?>(null) }
     var finished by remember { mutableStateOf(false) }
 
-    val speaker = remember { Speaker(context) }
-    DisposableEffect(Unit) { onDispose { speaker.shutdown() } }
+    val speaker = remember(voice.engine) { Speaker(context, voice.engine) }
+    DisposableEffect(speaker) { onDispose { speaker.shutdown() } }
+    val recFile = remember(cardId, translation) { Recordings.file(context, cardId, translation) }
+    val hasRecording = remember(recFile, recVersion) { recFile.exists() && recFile.length() > 0 }
+    LaunchedEffect(hasRecording) { if (!hasRecording) source = Source.TTS }
 
     // 연습 중에는 화면이 꺼지지 않게
     val activity = context as? Activity
@@ -91,9 +101,11 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
     LaunchedEffect(playing) {
         if (!playing) return@LaunchedEffect
         while (playing && !finished) {
-            val ok = speaker.speak(text, translation, speechRate)
+            val ok = if (source == Source.MINE && hasRecording) playRecording(recFile, voice.rate.coerceIn(0.5f, 2f))
+                     else speaker.speakVerse(text, translation, voice)
             if (!ok) { playing = false; break }
             increment()
+            if (!finished) delay(voice.repeatGapMs.toLong())
         }
     }
 
@@ -160,11 +172,27 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
                 }
             }
             if (mode == Mode.LISTEN) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = source == Source.TTS, enabled = !playing,
+                        onClick = { source = Source.TTS }, label = { Text("기계 음성") })
+                    FilterChip(selected = source == Source.MINE, enabled = !playing && hasRecording,
+                        onClick = { source = Source.MINE },
+                        label = { Text(if (hasRecording) "내 녹음" else "내 녹음 (없음)") })
+                    AssistChip(enabled = !playing, onClick = { showRecorder = true },
+                        leadingIcon = { Icon(Icons.Default.Mic, null, Modifier.size(18.dp)) },
+                        label = { Text(if (hasRecording) "다시 녹음" else "녹음하기") })
+                    if (source == Source.TTS) {
+                        AssistChip(enabled = !playing, onClick = { showVoiceSettings = true },
+                            leadingIcon = { Icon(Icons.Default.Tune, null, Modifier.size(18.dp)) },
+                            label = { Text("목소리 설정") })
+                    }
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("읽기 속도", style = MaterialTheme.typography.labelLarge)
-                    Slider(value = speechRate, onValueChange = { speechRate = it }, valueRange = 0.5f..1.5f,
+                    Text("속도", style = MaterialTheme.typography.labelLarge)
+                    Slider(value = voice.rate, onValueChange = { voice = voice.copy(rate = it) },
+                        onValueChangeFinished = { updateVoice(voice) }, valueRange = 0.5f..1.5f,
                         modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
-                    Text("${(speechRate * 10).roundToInt() / 10f}x")
+                    Text("${(voice.rate * 10).roundToInt() / 10f}x")
                 }
             }
 
@@ -225,6 +253,20 @@ fun PracticeScreen(app: DotVerseApp, cardId: Long, back: () -> Unit) {
 
     if (finished) {
         LaunchedEffect(Unit) { speaker.stop() }
+    }
+
+    if (showVoiceSettings) {
+        VoiceSettingsDialog(
+            speaker = speaker, translation = translation, sampleText = text, settings = voice,
+            onChange = { updateVoice(it) }, onDismiss = { showVoiceSettings = false }
+        )
+    }
+    if (showRecorder) {
+        RecordDialog(
+            ref = ref, text = text, file = recFile, hasRecording = hasRecording,
+            onChanged = { recVersion++ },
+            onDismiss = { showRecorder = false; recVersion++; if (recFile.exists() && recFile.length() > 0) source = Source.MINE }
+        )
     }
 }
 
