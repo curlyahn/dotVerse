@@ -14,7 +14,7 @@
 
 ## 릴리즈 만들기
 1. (처음 한 번) Settings → Secrets and variables → Actions 에 `RELEASE_KEY_PASSWORD` 등록
-2. `v1.0.1` 처럼 태그를 올리거나, Actions → Release → Run workflow 에서 버전 입력
+2. `VERSION` 파일의 버전을 올리고 `release` 브랜치에 푸시 (또는 Actions → Release → Run workflow 에서 버전 입력)
 3. Releases 에 서명된 APK(설치용)와 AAB(Play 스토어용)가 올라감
 
 서명 키 `app/release.p12` 는 비밀번호로 잠겨 있음. 키와 비밀번호를 잃어버리면 같은 앱으로 업데이트할 수 없으니 따로 백업할 것.

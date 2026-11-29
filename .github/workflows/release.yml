@@ -1,8 +1,9 @@
 name: Release
 
-# v1.0.0 처럼 태그를 올리거나, Actions 화면에서 버전을 입력해 수동 실행
+# release 브랜치에 올리면 VERSION 파일의 버전으로 릴리즈 (태그 v1.0.0 도 지원)
 on:
   push:
+    branches: [release]
     tags: ['v*']
   workflow_dispatch:
     inputs:
@@ -18,10 +19,18 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      RELEASE_VERSION: ${{ github.event.inputs.version || github.ref_name }}
       RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Decide version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then V="${{ github.event.inputs.version }}"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then V="${{ github.ref_name }}"
+          else V="$(cat VERSION)"; fi
+          V="${V#v}"; V="$(echo "$V" | tr -d '[:space:]')"
+          echo "RELEASE_VERSION=$V" >> $GITHUB_ENV
+          echo "버전: $V"
 
       - name: Check signing password
         run: |
@@ -53,6 +62,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.V }}
+          target_commitish: ${{ github.sha }}
           name: 닷버스 ${{ env.V }}
           make_latest: true
           body: |
