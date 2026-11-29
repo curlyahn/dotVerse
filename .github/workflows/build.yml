@@ -47,4 +47,5 @@ jobs:
           body: |
             main 브랜치 최신 빌드 (#${{ github.run_number }}, ${{ github.sha }})
             폰에서 dotVerse-debug.apk 를 받아 설치하세요.
+            테스트 앱은 "닷버스 테스트"라는 이름으로 정식 앱과 따로 설치됩니다.
           files: dotVerse-debug.apk

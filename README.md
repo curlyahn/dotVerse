@@ -9,6 +9,16 @@
 - 복습 간격: 목표 횟수를 채울 때마다 1 → 3 → 7 → 14 → 30일
 - 기록은 기기에만 저장
 
+## 정식 버전 받기
+[Releases](../../releases/latest) 에서 `dotVerse-x.y.z.apk` 를 받아 설치.
+
+## 릴리즈 만들기
+1. (처음 한 번) Settings → Secrets and variables → Actions 에 `RELEASE_KEY_PASSWORD` 등록
+2. `v1.0.1` 처럼 태그를 올리거나, Actions → Release → Run workflow 에서 버전 입력
+3. Releases 에 서명된 APK(설치용)와 AAB(Play 스토어용)가 올라감
+
+서명 키 `app/release.p12` 는 비밀번호로 잠겨 있음. 키와 비밀번호를 잃어버리면 같은 앱으로 업데이트할 수 없으니 따로 백업할 것.
+
 ## 테스트 빌드 받기
 [Releases → 최신 테스트 빌드](../../releases/tag/latest-debug) 에서 `dotVerse-debug.apk` 를 폰으로 받아 설치.
 (처음 한 번은 "출처를 알 수 없는 앱 설치"를 허용해야 합니다.)

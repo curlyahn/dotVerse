@@ -9,29 +9,49 @@ android {
     namespace = "com.curlyahn.dotverse"
     compileSdk = 35
 
+    // 릴리즈 버전: 태그 v1.2.3 → versionName 1.2.3, versionCode 10203
+    val releaseVersion = (System.getenv("RELEASE_VERSION") ?: "1.0.0").removePrefix("v")
+    val (vMajor, vMinor, vPatch) = (releaseVersion.split(".").map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0)).take(3)
+
     defaultConfig {
         applicationId = "com.curlyahn.dotverse"
         minSdk = 26
         targetSdk = 35
-        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-        versionName = "0.1.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+        versionCode = vMajor * 10000 + vMinor * 100 + vPatch
+        versionName = releaseVersion
     }
 
     signingConfigs {
-        // 고정된 디버그 키: 빌드할 때마다 같은 서명이라 폰에서 덮어쓰기 업데이트가 됩니다.
+        // 테스트용 고정 디버그 키
         getByName("debug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // 릴리즈 키: 파일은 비밀번호로 잠겨 있고, 비밀번호는 GitHub Secret(RELEASE_KEY_PASSWORD)에만 있음
+        create("release") {
+            val pw = System.getenv("RELEASE_KEY_PASSWORD").orEmpty()
+            storeFile = file("release.p12")
+            storeType = "pkcs12"
+            storePassword = pw
+            keyAlias = "dotverse"
+            keyPassword = pw
+        }
     }
 
     buildTypes {
-        debug { signingConfig = signingConfigs.getByName("debug") }
+        debug {
+            // 테스트 앱은 이름과 패키지를 따로 써서 정식 앱과 함께 설치 가능
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-test.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+            resValue("string", "app_name", "닷버스 테스트")
+            signingConfig = signingConfigs.getByName("debug")
+        }
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            resValue("string", "app_name", "닷버스")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
